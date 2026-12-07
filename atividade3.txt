@@ -1,0 +1,43 @@
+using System;
+
+class Exercicio3
+{
+    static bool VerificaValidadeTriangulo(double a, double b, double c)
+    {
+        return (a < b + c) && (b < a + c) && (c < a + b);
+    }
+
+    static void VerificaTipoTriangulo(double a, double b, double c)
+    {
+        if (!VerificaValidadeTriangulo(a, b, c))
+        {
+            Console.WriteLine("Os valores informados NÃO formam um triângulo.");
+            return;
+        }
+
+        if (a == b && b == c)
+        {
+            Console.WriteLine("O triângulo é Equilátero.");
+        }
+        else if (a == b || a == c || b == c)
+        {
+            Console.WriteLine("O triângulo é Isósceles.");
+        }
+        else
+        {
+            Console.WriteLine("O triângulo é Escaleno.");
+        }
+    }
+
+    static void Main()
+    {
+        Console.Write("Lado A: ");
+        double a = double.Parse(Console.ReadLine());
+        Console.Write("Lado B: ");
+        double b = double.Parse(Console.ReadLine());
+        Console.Write("Lado C: ");
+        double c = double.Parse(Console.ReadLine());
+        
+        VerificaTipoTriangulo(a, b, c);
+    }
+}
