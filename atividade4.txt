@@ -1,0 +1,31 @@
+    using System;
+
+    class Exercicio4
+    {
+        static double calcularPesoIdeal(char sexo, double h)
+        {
+            if (char.ToUpper(sexo) == 'M')
+            {
+                return (72.7 * h) - 58;
+            }
+            else if (char.ToUpper(sexo) == 'F')
+            {
+                return (62.1 * h) - 44.7;
+            }
+            return 0; // Retorno padrão caso o sexo seja inválido
+        }
+
+        static void Main()
+        {
+            Console.Write("Informe o sexo (M para homens, F para mulheres): ");
+            char sexo = char.Parse(Console.ReadLine());
+            Console.Write("Informe a altura (em metros, ex: 1,75): ");
+            double altura = double.Parse(Console.ReadLine());
+
+            double pesoIdeal = calcularPesoIdeal(sexo, altura);
+            if (pesoIdeal != 0)
+                Console.WriteLine($"O peso ideal é: {pesoIdeal:F2} kg");
+            else
+                Console.WriteLine("Sexo inválido informado.");
+        }
+    }
