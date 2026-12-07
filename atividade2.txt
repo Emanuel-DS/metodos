@@ -1,0 +1,19 @@
+using System;
+
+class Exercicio2
+{
+    static void diferenca(double v1, double v2)
+    {
+        double resultado = v1 > v2 ? (v1 - v2) : (v2 - v1);
+        Console.WriteLine($"A diferença do maior para o menor é: {resultado}");
+    }
+
+    static void Main()
+    {
+        Console.Write("Informe o primeiro valor: ");
+        double val1 = double.Parse(Console.ReadLine());
+        Console.Write("Informe o segundo valor: ");
+        double val2 = double.Parse(Console.ReadLine());
+        diferenca(val1, val2);
+    }
+}
