@@ -1,0 +1,66 @@
+using System;
+
+class Exercicio5
+{
+    static void RealizarCalculo(int opcao)
+    {
+        double v1, v2;
+        switch (opcao)
+        {
+            case 1: 
+                Console.Write("Valor 1: "); v1 = double.Parse(Console.ReadLine());
+                Console.Write("Valor 2: "); v2 = double.Parse(Console.ReadLine());
+                Console.WriteLine($"Resultado: {v1 + v2}"); break;
+            case 2: 
+                Console.Write("Valor 1: "); v1 = double.Parse(Console.ReadLine());
+                Console.Write("Valor 2: "); v2 = double.Parse(Console.ReadLine());
+                Console.WriteLine($"Resultado: {v1 - v2}"); break;
+            case 3: 
+                Console.Write("Valor 1: "); v1 = double.Parse(Console.ReadLine());
+                Console.Write("Valor 2: "); v2 = double.Parse(Console.ReadLine());
+                if (v2 != 0) Console.WriteLine($"Resultado: {v1 / v2}");
+                else Console.WriteLine("Não é possível dividir por zero."); break;
+            case 4: 
+                Console.Write("Valor 1: "); v1 = double.Parse(Console.ReadLine());
+                Console.Write("Valor 2: "); v2 = double.Parse(Console.ReadLine());
+                Console.WriteLine($"Resultado: {v1 * v2}"); break;
+            case 5: 
+                Console.Write("Valor 1: "); v1 = double.Parse(Console.ReadLine());
+                Console.Write("Valor 2: "); v2 = double.Parse(Console.ReadLine());
+                Console.WriteLine($"Resultado: {v1 % v2}"); break;
+            case 6: 
+                Console.Write("Valor: "); v1 = double.Parse(Console.ReadLine());
+                Console.WriteLine($"Resultado: {v1 * 2}"); break;
+            case 7: 
+                Console.Write("Valor: "); v1 = double.Parse(Console.ReadLine());
+                Console.WriteLine($"Resultado: {Math.Pow(v1, 2)}"); break;
+            case 8: 
+                Console.Write("Valor: "); v1 = double.Parse(Console.ReadLine());
+                Console.WriteLine($"Resultado: {Math.Pow(v1, 3)}"); break;
+            case 9: 
+                Console.Write("Valor: "); v1 = double.Parse(Console.ReadLine());
+                Console.WriteLine($"Resultado: {Math.Sqrt(v1)}"); break;
+            default:
+                Console.WriteLine("Opção inválida!"); break;
+        }
+    }
+
+    static void Main()
+    {
+        int opcao;
+        do
+        {
+            Console.WriteLine("\nMenu:");
+            Console.WriteLine("1 – Soma \n2 – Subtração \n3 – Divisão \n4 – Multiplicação \n5 – Resto da Divisão");
+            Console.WriteLine("6 – Dobro \n7 – Quadrado \n8 – Cubo \n9 – Raiz Quadrada \n0 – Sair");
+            Console.Write("Escolha uma opção: ");
+            opcao = int.Parse(Console.ReadLine());
+
+            if (opcao != 0)
+            {
+                RealizarCalculo(opcao);
+            }
+
+        } while (opcao != 0);
+    }
+}
